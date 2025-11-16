@@ -197,14 +197,8 @@
                         </ul>
                     </div>
                 </div>
-                <p class="text-lg text-center mb-4" style="color: var(--color-text-light);">
-                    คุณภาพงานต้องเป็นไปตามมาตรฐาน การตรวจรับคือการยืนยันความถูกต้องตามสัญญาทั้งหมด
-                </p>
-                <div class="chart-container" style="max-width: 350px;">
-                    <canvas id="inspectionDonutChart"></canvas>
-                </div>
                 <p class="text-lg text-center mt-6" style="color: var(--color-text-light);">
-                    ผลลัพธ์ของการตรวจรับมีเพียง "ผ่าน" (ตรงตามสัญญา) หรือ "ไม่ผ่าน" ซึ่งเป็นความรับผิดชอบโดยตรงของกรรมการฯ และผู้ควบคุมงาน
+                    คุณภาพงานต้องเป็นไปตามมาตรฐาน การตรวจรับคือการยืนยันความถูกต้องตามสัญญาทั้งหมด ผลลัพธ์ของการตรวจรับมีเพียง "ผ่าน" (ตรงตามสัญญา) หรือ "ไม่ผ่าน" ซึ่งเป็นความรับผิดชอบโดยตรงของกรรมการฯ และผู้ควบคุมงาน
                 </p>
             </section>
             
@@ -213,14 +207,9 @@
                     <span class="icon-symbol">⚠️</span> 4. "ปัญหาคลาสสิก" หน้างาน
                 </h2>
                 <p class="text-lg text-center mb-8" style="color: var(--color-text-light);">
-                    จากประสบการณ์จริง "War Stories" เหล่านี้คือสิ่งที่พบบ่อยที่สุด กราฟนี้จัดอันดับความถี่ของปัญหาที่วิศวกรหน้างานต้องเตรียมรับมือ
+                    จากประสบการณ์จริง "War Stories" เหล่านี้คือสิ่งที่พบบ่อยที่สุด ปัญหาที่วิศวกรหน้างานต้องเตรียมรับมือ ได้แก่ การประสานงานกับผู้ใช้งาน, ปัญหางานคอนกรีต, งานฐานราก, และการตรวจสอบสเปคเหล็ก ซึ่งต้องอาศัยการจัดการที่ดี
                 </p>
-                <div class="chart-container" style="height: 350px; max-width: 600px;">
-                    <canvas id="problemsBarChart"></canvas>
-                </div>
-                <p class="text-lg text-center mt-6" style="color: var(--color-text-light);">
-                    จะเห็นได้ว่า "การประสานงานกับผู้ใช้งาน" (เช่น แพทย์, นักวิจัยในมหิดล) มักเป็นความท้าทายที่พบบ่อยที่สุด ตามมาด้วยปัญหางานคอนกรีต, งานฐานราก, และการตรวจสอบสเปคเหล็ก
-                </p>
+                <!-- NOTE: กราฟแท่งสำหรับ "ปัญหาคลาสสิก" ถูกนำออกตามคำขอ -->
             </section>
 
             <section class="p-6 md:p-8 rounded-lg shadow-lg" style="background-color: var(--color-primary);">
@@ -379,93 +368,10 @@
                 });
             }
 
-            if (document.getElementById('inspectionDonutChart')) {
-                const ctx = document.getElementById('inspectionDonutChart').getContext('2d');
-                new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['ผ่าน (ตรงตามสัญญา)', 'ไม่ผ่าน'],
-                        datasets: [{
-                            label: 'ผลการตรวจรับ',
-                            data: [92, 8],
-                            backgroundColor: [
-                                CHART_COLORS.secondary_solid,
-                                CHART_COLORS.accent2_solid
-                            ],
-                            borderColor: [
-                                CHART_COLORS.secondary_solid,
-                                CHART_COLORS.accent2_solid
-                            ],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        ...commonChartOptions,
-                        cutout: '60%',
-                    }
-                });
-            }
+            // --- ส่วนของ inspectionDonutChart ถูกลบออกแล้ว ---
 
-            if (document.getElementById('problemsBarChart')) {
-                const ctx = document.getElementById('problemsBarChart').getContext('2d');
-                const rawLabels = ['งานฐานราก', 'งานคอนกรีต', 'งานเหล็ก (น้ำหนัก/สเปค)', 'งานประสานงาน'];
-                const wrappedLabels = rawLabels.map(label => wrapLabel(label, 16));
-                
-                new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: wrappedLabels,
-                        datasets: [{
-                            label: 'ความถี่ของปัญหา (โดยประมาณ)',
-                            data: [25, 35, 20, 40],
-                            backgroundColor: [
-                                CHART_COLORS.accent1,
-                                CHART_COLORS.accent2,
-                                CHART_COLORS.primary,
-                                CHART_COLORS.secondary
-                            ],
-                            borderColor: [
-                                CHART_COLORS.accent1_solid,
-                                CHART_COLORS.accent2_solid,
-                                CHART_COLORS.primary_solid,
-                                CHART_COLORS.secondary_solid
-                            ],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        ...commonChartOptions,
-                        indexAxis: 'y',
-                        plugins: {
-                            ...commonChartOptions.plugins,
-                            legend: {
-                                display: false
-                            }
-                        },
-                        scales: {
-                            x: {
-                                beginAtZero: true,
-                                grid: { color: 'rgba(0,0,0,0.05)' },
-                                ticks: {
-                                    color: CHART_COLORS.textDark,
-                                    font: { family: 'Sarabun' }
-                                }
-                            },
-                            y: {
-                                grid: { display: false },
-                                ticks: {
-                                    color: CHART_COLORS.textDark,
-                                    font: {
-                                        family: 'Sarabun',
-                                        size: 14,
-                                        weight: '600'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
+            // --- ส่วนของ problemsBarChart ถูกลบออกแล้วตามคำขอ ---
+
         });
     </script>
 </body>
